@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriTech Pro - Crop Monitoring</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌾 AgriTech Pro Dashboard</h1>
+            <p>Monitor your crops in real-time</p>
+        </header>
+
+        <!-- Dashboard Grid -->
+        <section class="dashboard">
+            <!-- Weather Card -->
+            <div class="card weather-card">
+                <h3>🌤️ Weather</h3>
+                <div class="metric">Temperature: <span id="temperature">--°C</span></div>
+                <div class="metric">Humidity: <span id="humidity">--%</span></div>
+                <div class="metric">Wind Speed: <span id="windSpeed">-- km/h</span></div>
+                <div class="metric">Precipitation: <span id="precipitation">-- mm</span></div>
+            </div>
+
+            <!-- Sensor Data Card -->
+            <div class="card sensor-card">
+                <h3>📊 Sensor Data</h3>
+                <div class="metric">Soil Moisture: <span id="soilMoisture">--%</span></div>
+                <div class="metric">Soil pH: <span id="soilPh">--</span></div>
+                <div class="metric">Light Intensity: <span id="lightIntensity">-- lux</span></div>
+                <div class="metric">Nutrients: <span id="nutrients">--</span></div>
+            </div>
+
+            <!-- Crop Health Card -->
+            <div class="card crop-health-card">
+                <h3>🌱 Crop Health</h3>
+                <div class="metric">Overall Health: <span id="overallHealth">--%</span></div>
+                <div class="metric">Growth Rate: <span id="growthRate">--</span></div>
+                <div class="metric">Disease Risk: <span id="diseaseRisk">--</span></div>
+            </div>
+
+            <!-- Alerts Card -->
+            <div class="card alerts-card">
+                <h3>🚨 Alerts</h3>
+                <ul id="alertsList">
+                    <li>No alerts yet.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Centered Non-Dashboard Section -->
+        <section class="centered-content">
+            <div class="controls">
+                <select id="fieldSelect">
+                    <option value="A">Field A - Tomatoes</option>
+                    <option value="B">Field B - Wheat</option>
+                    <option value="C">Field C - Corn</option>
+                </select>
+                <button onclick="refreshDashboard()">🔄 Refresh</button>
+                <button onclick="triggerIrrigation()">💧 Irrigate</button>
+            </div>
+
+            <div class="card sensor-card">
+                <h3>📊 Sensor Data Chart</h3>
+                <canvas id="sensorChart" height="150"></canvas>
+            </div>
+
+            <div class="card crop-health-card">
+                <h3>🌱 Crop Health Chart</h3>
+                <canvas id="healthChart" height="150"></canvas>
+            </div>
+
+            <div class="feature-showcase">
+                <h3>📋 Sensor History</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Time</th>
+                            <th>Soil Moisture (%)</th>
+                            <th>Soil pH</th>
+                            <th>Light (lux)</th>
+                            <th>Nutrients</th>
+                        </tr>
+                    </thead>
+                    <tbody id="sensorTableBody">
+                        <!-- JS will append rows here -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</body>
+</html>
