@@ -86,7 +86,7 @@ AgriTech-Pro/
 │ ├── js/
 │ │ └── app.js           # Frontend logic & charts
 │ └── index.html         # Dashboard HTML
-│
+│── .gitignore
 └── README.md            # Project documentation
 
 ---

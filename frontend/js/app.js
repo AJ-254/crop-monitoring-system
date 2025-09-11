@@ -105,7 +105,6 @@ function initCharts() {
 // Update Charts Dynamically
 // ------------------------------
 function updateCharts(sensorData, healthData) {
-    // Sensor Chart
     if(sensorChart){
         if(sensorChart.data.labels.length > 10){
             sensorChart.data.labels.shift();
@@ -118,7 +117,6 @@ function updateCharts(sensorData, healthData) {
         sensorChart.update();
     }
 
-    // Health Chart
     if(healthChart){
         healthChart.data.datasets[0].data = [
             healthData.overallHealth,
@@ -143,7 +141,7 @@ function addSensorTableRow(data){
         <td>${data.nutrients}</td>
     `;
     tbody.appendChild(tr);
-    if(tbody.rows.length > 10) tbody.deleteRow(0); // keep last 10 readings
+    if(tbody.rows.length > 10) tbody.deleteRow(0);
 }
 
 // ------------------------------
@@ -151,7 +149,6 @@ function addSensorTableRow(data){
 // ------------------------------
 async function updateDashboard() {
     try {
-        // Sensors
         const sensorsRes = await fetch('/api/sensors');
         const sensors = await sensorsRes.json();
         const latest = sensors[0];
@@ -162,7 +159,6 @@ async function updateDashboard() {
 
         addSensorTableRow(latest);
 
-        // Pest & Crop Health
         const pestRes = await fetch('/api/pest');
         const pest = await pestRes.json();
         const overallHealth = Math.floor(Math.random()*20 + 80);
@@ -173,7 +169,6 @@ async function updateDashboard() {
         document.getElementById('growthRate').textContent = ['Slow','Normal','Fast'][Math.floor(Math.random()*3)];
         document.getElementById('diseaseRisk').textContent = pest.risk;
 
-        // Update Charts
         updateCharts({
             soilMoisture: latest.soilMoisture,
             soilPh: latest.soilPh,
@@ -184,7 +179,6 @@ async function updateDashboard() {
             diseaseRisk: diseaseRisk
         });
 
-        // Weather
         const weatherRes = await fetch('/api/weather');
         const weather = await weatherRes.json();
         if(weather.main){
@@ -219,10 +213,40 @@ async function triggerIrrigation() {
 }
 
 // ------------------------------
+// Crop Management (New)
+// ------------------------------
+async function loadCrops() {
+    const res = await fetch('/api/crops');
+    const crops = await res.json();
+    const cropList = document.getElementById('cropList');
+    cropList.innerHTML = '';
+    crops.forEach(crop => {
+        const li = document.createElement('li');
+        li.textContent = crop.name;
+        cropList.appendChild(li);
+    });
+}
+
+async function addCrop() {
+    const cropName = document.getElementById('cropInput').value.trim();
+    if(!cropName) return alert("Please enter a crop name!");
+    const res = await fetch('/api/crops', {
+        method: 'POST',
+        headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({name: cropName})
+    });
+    const data = await res.json();
+    alert(data.message);
+    document.getElementById('cropInput').value = '';
+    loadCrops();
+}
+
+// ------------------------------
 // Initialize Everything
 // ------------------------------
 document.addEventListener('DOMContentLoaded', () => {
     initCharts();
     updateDashboard();
-    setInterval(updateDashboard, 10000); // auto refresh every 10s
+    loadCrops();
+    setInterval(updateDashboard, 10000);
 });

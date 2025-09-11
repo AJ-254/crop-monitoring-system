@@ -1,4 +1,4 @@
-from flask import Blueprint, jsonify, request
+from flask import Flask, Blueprint, jsonify, request
 import random
 import requests
 import os
@@ -58,3 +58,33 @@ def pest():
         "recommendation": random.choice(recommendations)
     }
     return jsonify(result)
+
+# ------------------------------
+# Crops endpoint (in-memory storage for now)
+# ------------------------------
+crops = [
+    {"name": "Maize"},
+    {"name": "Tomatoes"},
+    {"name": "Cassava"}
+]
+
+@api_bp.route('/crops', methods=['GET', 'POST'])
+def manage_crops():
+    if request.method == 'POST':
+        data = request.get_json()
+        crop = data.get("name")
+        if crop and not any(c['name'].lower() == crop.lower() for c in crops):
+            crops.append({"name": crop})
+            return jsonify({"message": "Crop added!", "crops": crops}), 201
+        return jsonify({"message": "Crop already exists or invalid"}), 400
+    
+    return jsonify(crops)
+
+# ------------------------------
+# App Setup
+# ------------------------------
+app = Flask(__name__)
+app.register_blueprint(api_bp, url_prefix="/api")
+
+if __name__ == "__main__":
+    app.run(debug=True)
